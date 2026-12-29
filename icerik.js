@@ -215,7 +215,7 @@ const DOSYALAR = [
 ];
 
 /* Hakkında kartındaki yazı. Değiştirirsen ingilizce.js'teki karşılığını da değiştir. */
-const HAKKIMDA="10+ senedir sanat eğitimi alıyorum. Kapak tasarımı, dijital illüstrasyon, karakter ve konsept tasarımı, pixel art, geleneksel medyalar (yağlı boya vs.) ve daha nice usulde güzel sanat deneyimimle, sanatsal durumlarınızda belki de yanınızdayım?";
+const HAKKIMDA="10+ senedir güzel sanatlar eğitimi alıyorum. Kapak tasarımı, dijital illüstrasyon, karakter ve konsept tasarımı, pixel art, geleneksel medyalar (yağlı boya vs.) ve daha nice usulde güzel sanat deneyimimle, sanatsal durumlarınızda belki de yanınızdayım?";
 
 /* Hakkında sayfasındaki fotoğraflar. x, y: duvardaki yeri (yüzde), g: genişliği (piksel).
    Birini kaldırmak için satırını sil. İlk satırdaki adının sağında durur. */
