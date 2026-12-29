@@ -124,7 +124,7 @@ const ISLER = [
   { id:"takim",   ad:"Portre", bolum:"siparis", yil:"2026", teknik:"tuval üzerine yağlı boya", olcu:"24x30 cm", yanyana:1, cerceve:"siyah", oran:.8, tarif:"Takım elbiseli, kravatlı, gülümseyen siyah saçlı bir adam portresi" },
   { id:"sirket", etiket:"film", ad:"Şirk-et", bolum:"proje", cisim:"film", tur:"Kısa film", yil:"2026", not:"Makyaj, maske, aksesuar ve prop", ekran:"sirket-2", oran:1.42, tarif:"Eski bir televizyon, ekranında filmden kapüşonlu, kızıl maskeli biri", link:"https://www.youtube.com/watch?v=NrGdVbvLbc0", linkAd:"YouTube'da izle",
     sahneler:[["sirket-2","Kapüşonlu, kızıl maskeli biri davulun başında, yakından"],["sirket-1","Bej zeminli bir odada pelerinli figürler, yerde biri, davul ve boş bir koltuk"],["sirket-3","Yüzü yeşile boyalı, siyah pelerinli biri elini uzatıyor"],["sirket-4","Karanlıkta maskeli davulcu, önde turuncu ışıkta bir baş"]] },
-  { id:"anomaly", etiket:"oyun", ad:"Anomaly Agent", bolum:"proje", cisim:"oyun", tur:"Oyun", yil:"2024", not:"Phew Phew Games", soz:"2D pixel oyun asset tasarımı (birkaç adet)", oran:.88, tarif:"Üstünde Anomaly Agent yazan bir oyun kartuşu", link:"https://store.steampowered.com/app/2378620/Anomaly_Agent/", linkAd:"Oyuna git" },
+  { id:"anomaly", etiket:"oyun", ad:"Anomaly Agent", bolum:"proje", cisim:"oyun", tur:"Oyun", yil:"2024", not:"Phew Phew Games", soz:"2D pixel oyun asset tasarımı", oran:.88, tarif:"Üstünde Anomaly Agent yazan bir oyun kartuşu", link:"https://store.steampowered.com/app/2378620/Anomaly_Agent/", linkAd:"Oyuna git" },
 ];
 
 /* Sergiler. isler: resmin yukarıdaki id'si. */
