@@ -1,15 +1,36 @@
 /* SİTENİN İÇERİĞİ
-   Yeni iş eklemek için bir { ... } bloğunu kopyala, bilgilerini değiştir.
-   bolum: "geleneksel", "dijital", "baski", "defter", "proje" ya da "siparis"
-   sirt: kitabın sırt rengi; bunu yazarsan iş Tasarımlar masasında kitap olarak durur.
-   cisim: "film" ya da "oyun"; masada el yazısı bir not olarak durur, resim gerekmez.
-   ekran: filmden bir karenin adı; bunu yazarsan not yerine o kareyi gösteren bir televizyon durur.
-   etiket: masada adın altında yazan küçük tür (film, kitap, oyun).
-   link, linkAd: işin sayfasındaki düğme. soz: künyenin altındaki kısa söz. ekip: künyenin altında küçük yazan isimler. yazi: işle ilgili yazının id'si.
-   gorsel: cisim'li işin kendi sayfasında notun yerine duran resim: ["dosya adı", "tarifi", "altındaki küçük yazı"].
-   yanyana:1 yazan siparişler sipariş sayfasında yan yana durur. cerceve: "siyah", "ahsap", "beyaz" ya da "yok".
-   detay: resmin altında duracak yakın çekimler.
-   Boş bıraktığın bilgiler sitede görünmez, boş yer tutmaz. */
+   Yeni iş eklemek için ISLER'deki bir { ... } satırını kopyala, bilgilerini değiştir, sonra id'sini aşağıdaki listelerden birine yaz.
+   Resim dosyası img/ID.jpg, küçük hali img/k/ID.webp olur. Boş bıraktığın bilgiler sitede görünmez. */
+
+/* Ana sayfanın başında sırayla dönen işler: [id, arkasındaki renk] */
+const VITRIN=[["cingeneler","#14263b"],["proje-01","#0d4a48"],["tabak","#7a4a33"],["kirmizi","#e5141c"],["zeytin","#8fb0cf"],["seytan","#123a42"]];
+
+/* İşler sayfasının sırası: [id, arkasındaki renk]. */
+const PROJELER=[["cingeneler","#14263b"],["kitap","#e3a873"],["proje","#0d4a48"],["sirket","#15100d"],["mamut","#a9765c"],["sanki","#a8444a"],["karakter","#1d6a52"],["koltuk","#b5aca3"]];
+
+/* İllüstrasyon sayfası. Her iş bir grupta; "Tümü" eskiz dışındakileri gösterir. */
+const CIZIMLER=[
+  ["Karakter",["seytan","omuz","cicekli","tabak","caybardagi","tuval","birdirbir","otuzdort","saksafon","devre","maske","telefon"]],
+  ["Mekân",["mendirek","dalga","sofra","baca","oda","kalabalik","magara","col","gece-oda","sehpa","yagmur","monstera","parke","tup"]],
+  ["Çizgi",["makine","cizgiroman","sigara","tavuk","ofis","kultablasi","zeplin","akvaryum","vav","minder"]],
+  ["Piksel",["ter","okay","bloklar","vakit","et","ufuk","yesil"]],
+  ["Eskiz",["desen-masa","eller","bandana","sokakkopegi","kus","cikis","dismacunu","ejder","sapkali","balikci","orman","emziren","kivrilmis","karalama","balik","tezgah","kasalar","patika","profil","bukle","ense","tekcizgi","uyuklayan","puskul","sarmasik","ufleyen","aralik","kupa","korsan","abajur","cekmece","heykel","dallar"]],
+];
+
+/* Resim sayfası. */
+const RESIMLER=[
+  ["Tuval ve kâğıt",["lavabo","kirmizi","hesap","uzanan","dortlu","araba","mutfakta","gomlek","basak","mavi","sarilan","kizil","sandalye","okcular","kahvalti","manzara","mutfak","kapi","karton","yatak","mum"]],
+  ["Baskı",["polis","klozet","yildiz","irem"]],
+  ["Sipariş",["zeytin","kadin","adam","takim"]],
+];
+
+/* Ana sayfada işlerin altındaki seçkiler; her köşeli parantez bir sıra. */
+const SECKI_CIZIM=[["birdirbir","cicekli","mendirek","tuval"],["makine","omuz","dalga","caybardagi"]];
+const SECKI_RESIM=[["lavabo","uzanan","hesap"],["gomlek","kadin","araba","dortlu"]];
+
+/* Birlikte çalıştığın yerler. */
+const YERLER=["Can Yayınları","Ayrıntı Yayınları","Phew Phew Games"];
+
 const ISLER = [
   { id:"lavabo",  ad:"Dök İçini", bolum:"geleneksel", yil:"", teknik:"tuval üzerine akrilik", olcu:"70x50 cm", oran:1.394, tarif:"Lavaboya eğilmiş bir adam, siyah beyaz", detay:["lavabo-detay"], yazi:"dok-icini" },
   { id:"kirmizi", ad:"Yedi İklim Dört Köşeyi Dolandım", bolum:"geleneksel", yil:"2026", teknik:"tuval üzerine akrilik", olcu:"50x30 cm", oran:1.658, tarif:"Kırmızı fon önünde, elinde tabancayla gözlüklü bir adam", detay:["kirmizi-detay","kirmizi-detay2"] },
@@ -122,9 +143,10 @@ const ISLER = [
   { id:"kadin",   ad:"Portre", bolum:"siparis", yil:"2026", teknik:"tuval üzerine yağlı boya", olcu:"24x30 cm", yanyana:1, cerceve:"siyah", oran:.809, tarif:"Sarı fonda koyu saçlı bir kadın portresi" },
   { id:"adam",    ad:"Portre", bolum:"siparis", yil:"2026", teknik:"tuval üzerine yağlı boya", olcu:"24x30 cm", yanyana:1, cerceve:"siyah", oran:.812, tarif:"Gülümseyen yaşlı bir adam portresi" },
   { id:"takim",   ad:"Portre", bolum:"siparis", yil:"2026", teknik:"tuval üzerine yağlı boya", olcu:"24x30 cm", yanyana:1, cerceve:"siyah", oran:.8, tarif:"Takım elbiseli, kravatlı, gülümseyen siyah saçlı bir adam portresi" },
-  { id:"sirket", etiket:"film", ad:"Şirk-et", bolum:"proje", cisim:"film", tur:"Kısa film", yil:"2026", not:"Makyaj, maske, aksesuar ve prop", ekran:"sirket-2", oran:1.42, tarif:"Eski bir televizyon, ekranında filmden kapüşonlu, kızıl maskeli biri", link:"https://www.youtube.com/watch?v=NrGdVbvLbc0", linkAd:"YouTube'da izle",
+  { id:"sirket", etiket:"film", ad:"Şirk-et", bolum:"proje", cisim:"film", tur:"Kısa film", yil:"2026", not:"makyaj, maske, aksesuar ve prop", ekran:"sirket-2", oran:1.42, tarif:"Eski bir televizyon, ekranında filmden kapüşonlu, kızıl maskeli biri", link:"https://www.youtube.com/watch?v=NrGdVbvLbc0", linkAd:"YouTube'da izle",
     sahneler:[["sirket-2","Kapüşonlu, kızıl maskeli biri davulun başında, yakından"],["sirket-1","Bej zeminli bir odada pelerinli figürler, yerde biri, davul ve boş bir koltuk"],["sirket-3","Yüzü yeşile boyalı, siyah pelerinli biri elini uzatıyor"],["sirket-4","Karanlıkta maskeli davulcu, önde turuncu ışıkta bir baş"]] },
-  { id:"anomaly", etiket:"oyun", ad:"Anomaly Agent", bolum:"proje", cisim:"oyun", tur:"Oyun", yil:"2024", not:"Phew Phew Games", soz:"2D pixel oyun asset tasarımı", oran:.88, tarif:"Üstünde Anomaly Agent yazan bir oyun kartuşu", link:"https://store.steampowered.com/app/2378620/Anomaly_Agent/", linkAd:"Oyuna git" },
+  { id:"anomaly", etiket:"oyun", ad:"Anomaly Agent", bolum:"proje", tur:"Oyun", yil:"", not:"Phew Phew Games", soz:"2D pixel oyun asset tasarımı", oran:.88, tarif:"Üstünde Anomaly Agent yazan bir oyun kartuşu", link:"https://store.steampowered.com/app/2378620/Anomaly_Agent/", linkAd:"Oyuna git" },
+  { id:"karakter", ad:"Piksel karakter", bolum:"proje", tur:"Karakter tasarımı ve animasyon", yil:"", teknik:"pixel art, 22 kare", oran:1, tarif:"Siyah paltolu, kısa saçlı küçük bir piksel karakter" },
 ];
 
 /* Sergiler. isler: resmin yukarıdaki id'si. */
@@ -174,25 +196,25 @@ And I'll drink again` },
 
 /* Sipariş sayfasındaki dosyalar. Dosyanın içindeki çizimler sırayla dizilir. */
 const DOSYALAR = [
-  { id:"proje", ad:"proje", teknik:"dijital", aciklama:"Bir proje için yaptığım taslak çizimler", isler:[
+  { id:"proje", ad:"proje", teknik:"dijital", baslik:"İllüstrasyon serisi", aciklama:"Bir proje için yaptığım taslak çizimler", isler:[
     { id:"proje-01", oran:0.698, tarif:"Ormanda suyun içinde geriye bakan bir kadın, uzakta bir adam" },
-    { id:"proje-02", oran:0.698, tarif:"Dalına yılan dolanmış ağacın altında bir çift" },
-    { id:"proje-03", oran:1.449, tarif:"Gece ormanda ateşin çevresinde oturan insanlar" },
-    { id:"proje-04", oran:0.698, tarif:"Su kenarında yan yana oturan bir kadın ve bir adam" },
-    { id:"proje-05", oran:0.698, tarif:"Gece ormanda kuşlara bakan bir kadın ve bir tavşan" },
-    { id:"proje-06", oran:0.698, tarif:"Geyiğe yaslanmış sakallı bir adam" },
-    { id:"proje-07", oran:0.698, tarif:"Dereli, çamlı, turuncu bir vadi" },
-    { id:"proje-08", oran:0.698, tarif:"Dağların önünde duran uzun saçlı, sakallı bir adam" },
-    { id:"proje-09", oran:0.698, tarif:"Bozkırda bir kadın ve öne konmuş yakın portresi" },
-    { id:"proje-10", oran:0.698, tarif:"Nilüferli suda sırtı dönük bir adam ve bir kadın" },
-    { id:"proje-11", oran:0.698, tarif:"Açık bir manzarada yürüyen bir adam ve bir kadın" },
-    { id:"proje-12", oran:0.698, tarif:"Ayakları suda, birbirine yaslanmış bir çift" },
-    { id:"proje-13", oran:1.432, tarif:"Mavi bir gecede kıvrılan yol ve pembe çiçekler" },
     { id:"proje-14", oran:0.698, tarif:"Dalları gökyüzünü kaplayan büyük bir ağaç" },
-    { id:"proje-15", oran:0.698, tarif:"Gece ağacın altında çizgiyle taslaklanmış hayvanlar" },
+    { id:"proje-07", oran:0.698, tarif:"Dereli, çamlı, turuncu bir vadi" },
     { id:"proje-16", oran:0.698, tarif:"Mor ağacın dibinde sarılan bir çift ve bir tavşan" },
+    { id:"proje-08", oran:0.698, tarif:"Dağların önünde duran uzun saçlı, sakallı bir adam" },
+    { id:"proje-03", oran:1.449, tarif:"Gece ormanda ateşin çevresinde oturan insanlar" },
+    { id:"proje-05", oran:0.698, tarif:"Gece ormanda kuşlara bakan bir kadın ve bir tavşan" },
+    { id:"proje-13", oran:1.432, tarif:"Mavi bir gecede kıvrılan yol ve pembe çiçekler" },
+    { id:"proje-10", oran:0.698, tarif:"Nilüferli suda sırtı dönük bir adam ve bir kadın" },
+    { id:"proje-04", oran:0.698, tarif:"Su kenarında yan yana oturan bir kadın ve bir adam" },
+    { id:"proje-09", oran:0.698, tarif:"Bozkırda bir kadın ve öne konmuş yakın portresi" },
+    { id:"proje-12", oran:0.698, tarif:"Ayakları suda, birbirine yaslanmış bir çift" },
+    { id:"proje-02", oran:0.698, tarif:"Dalına yılan dolanmış ağacın altında bir çift" },
     { id:"proje-17", oran:0.698, tarif:"Çitin yanında oturan bir hayvanı gösteren el" },
     { id:"proje-18", oran:0.698, tarif:"Ormanda ateşin önünde duran üç siluet" },
+    { id:"proje-15", oran:0.698, tarif:"Gece ağacın altında çizgiyle taslaklanmış hayvanlar" },
+    { id:"proje-11", oran:0.698, tarif:"Açık bir manzarada yürüyen bir adam ve bir kadın" },
+    { id:"proje-06", oran:0.698, tarif:"Geyiğe yaslanmış sakallı bir adam" },
     { id:"proje-19", oran:0.698, tarif:"Tepe eteğinde ağaçlar, siyah çizgi taslağı" },
     { id:"proje-20", oran:0.698, tarif:"Eğri ağaçlı manzara, kurşun kalem taslağı" },
   ] },
@@ -214,13 +236,12 @@ const DOSYALAR = [
   ] },
 ];
 
-/* Hakkında kartındaki yazı. Değiştirirsen ingilizce.js'teki karşılığını da değiştir. */
-const HAKKIMDA="10+ senedir güzel sanatlar eğitimi alıyorum. Kapak tasarımı, dijital illüstrasyon, karakter ve konsept tasarımı, pixel art, geleneksel medyalar (yağlı boya vs.) ve daha nice usulde güzel sanat deneyimimle, sanatsal durumlarınızda belki de yanınızdayım?";
+/* Hakkında yazısı. Değiştirirsen ingilizce.js'teki karşılığını da değiştir. */
+const HAKKIMDA=["10+ senedir güzel sanatlar eğitimi alıyorum.","Kitap kapağı, dijital illüstrasyon, karakter ve konsept tasarımı, pixel art, yağlı boya ve baskı çalışıyorum. Yayınevleri, filmler ve oyunlar için çizdim."];
+const ALANLAR=["Kitap kapağı ve afiş","Dijital illüstrasyon","Karakter ve konsept tasarımı","Pixel art","Yağlı boya, akrilik, baskı","Film için maske, makyaj ve prop"];
+const MAIL="adaincesagir@gmail.com", INSTA="zorbelart";
 
-/* Hakkında sayfasındaki fotoğraflar. x, y: duvardaki yeri (yüzde), g: genişliği (piksel).
-   Birini kaldırmak için satırını sil. İlk satırdaki adının sağında durur. */
-const FOTOLAR = [
-  { id:"ben-gece", oran:1.777, x:52, y:20, g:430, tarif:"Deniz Ada gece sokakta çömelmiş, siyah beyaz" },
-  { id:"ben-maske", oran:0.864, x:61, y:63, g:150, tarif:"Deniz Ada, kendi yaptığı maskeyi takan oyuncunun atkısını bağlıyor" },
-  { id:"ben-kopek", oran:1.333, x:7, y:56, g:205, tarif:"Bir fincan kahve ve kucağa başını koymuş bir köpek" },
-];
+/* Piksel karakterin hareketleri: [dosya, adı, kare sayısı, karenin eni, boyu] */
+const KARELER=[["s-duran","Duruş",5,15,23],["s-kosan","Koşu",6,16,23],["s-ates","Ateş",5,24,22],["s-vurul","Vurulma",6,18,25]];
+/* Senin fotoğrafların: ilki hakkında sayfasında, ikincisi Şirk-et sayfasında. */
+const FOTOLAR=[{tarif:"Deniz Ada gece sokakta çömelmiş, siyah beyaz"},{tarif:"Deniz Ada, kendi yaptığı maskeyi takan oyuncunun atkısını bağlıyor"}];
